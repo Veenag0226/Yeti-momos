@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yeti Momos — Steamed on the Roof of the World</title>
+<meta name="description" content="Yeti Momos — hand-folded Himalayan dumplings, steamed fresh across Bengaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0e16;
+    --ink-2:#121728;
+    --panel:#161c30;
+    --panel-line:#2a3350;
+    --frost:#f3efe4;
+    --frost-dim:#c9c6ba;
+    --ember:#e2a53f;
+    --ember-dim:#9c7530;
+    --chili:#c1432b;
+    --juniper:#75937f;
+    --shadow: 0 20px 60px rgba(0,0,0,0.45);
+    --radius: 4px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--frost);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--ember); color:var(--ink); }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  img{ max-width:100%; display:block; }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ember);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:var(--ember);
+    display:inline-block;
+  }
+
+  .wrap{
+    max-width:1220px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  @media (max-width:640px){
+    .wrap{ padding:0 20px; }
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ================= PRELOADER ================= */
+  #preloader{
+    position:fixed; inset:0;
+    background:var(--ink);
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transition:opacity 0.9s ease, visibility 0.9s ease;
+  }
+  #preloader.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  #preloader .basket-scene{
+    position:relative;
+    width:220px;
+    height:220px;
+  }
+  #preloader svg{ width:100%; height:100%; overflow:visible; }
+  #preloader .steamer-lid{
+    transform-origin:110px 78px;
+    animation:none;
+  }
+  #preloader.opening .steamer-lid{
+    animation: lidOpen 1.1s cubic-bezier(.6,.05,.35,1) 0.65s forwards;
+  }
+  #preloader.opening .steam-wisp{
+    animation-duration: 1.6s;
+  }
+  @keyframes lidOpen{
+    0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(-60px) rotate(-18deg); opacity:0; }
+  }
+  .steam-wisp{
+    stroke:var(--frost-dim);
+    stroke-width:3;
+    fill:none;
+    stroke-linecap:round;
+    opacity:0.55;
+    animation: steamFloat 2.6s ease-in-out infinite;
+    transform-origin:center;
+  }
+  .steam-wisp.w2{ animation-delay:0.4s; }
+  .steam-wisp.w3{ animation-delay:0.85s; }
+  @keyframes steamFloat{
+    0%{ transform:translateY(6px) scaleY(0.85); opacity:0.15; }
+    45%{ opacity:0.6; }
+    100%{ transform:translateY(-26px) scaleY(1.1); opacity:0; }
+  }
+  #preloader .brand-mark{
+    margin-top:28px;
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.35em;
+    font-size:0.78rem;
+    color:var(--frost-dim);
+    text-transform:uppercase;
+    opacity:0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  #preloader .skip-hint{
+    margin-top:10px;
+    font-size:0.68rem;
+    color:#5a6178;
+    opacity:0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+
+  /* ================= NAV ================= */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    z-index:500;
+    padding:20px 0;
+    transition: background 0.4s ease, padding 0.4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(11,14,22,0.92);
+    backdrop-filter: blur(10px);
+    padding:12px 0;
+    border-bottom:1px solid var(--panel-line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.25rem;
+    letter-spacing:0.01em;
+  }
+  .logo svg{ width:30px; height:30px; }
+  .logo .full{ color:var(--frost); }
+  .logo .full em{ color:var(--ember); font-style:normal; }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:34px;
+    font-size:0.88rem;
+    font-weight:500;
+  }
+  .nav-links a{
+    position:relative;
+    color:var(--frost-dim);
+    transition:color 0.25s;
+  }
+  .nav-links a:hover{ color:var(--frost); }
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; bottom:-6px;
+    width:0; height:1px; background:var(--ember);
+    transition:width 0.3s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:13px 22px;
+    border-radius:2px;
+    border:1px solid var(--ember);
+    color:var(--ember);
+    background:transparent;
+    cursor:pointer;
+    transition: all 0.3s ease;
+  }
+  .btn:hover{ background:var(--ember); color:var(--ink); }
+  .btn.solid{
+    background:var(--ember); color:var(--ink);
+  }
+  .btn.solid:hover{ background:var(--frost); border-color:var(--frost); }
+
+  .nav-cta{ display:flex; align-items:center; gap:18px; }
+  .menu-toggle{ display:none; background:none; border:none; color:var(--frost); font-size:1.6rem; cursor:pointer; }
+
+  @media (max-width:900px){
+    .nav-links{
+      position:fixed; top:0; right:-100%;
+      width:min(320px,80vw); height:100vh;
+      background:var(--ink-2);
+      flex-direction:column;
+      justify-content:center;
+      gap:30px;
+      transition:right 0.4s ease;
+      border-left:1px solid var(--panel-line);
+    }
+    .nav-links.open{ right:0; }
+    .nav-cta .btn.solid{ display:none; }
+    .menu-toggle{ display:block; }
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    background:#05060a;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(180deg, rgba(6,8,14,0.35) 0%, rgba(6,8,14,0.55) 45%, var(--ink) 96%),
+      url('https://images.unsplash.com/photo-1637846959991-18e54d6e2035?fm=jpg&q=80&w=2000&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center 30%;
+    will-change:transform;
+    animation: heroSlowZoom 22s ease-in-out infinite alternate;
+  }
+  @keyframes heroSlowZoom{
+    from{ transform:scale(1); }
+    to{ transform:scale(1.08); }
+  }
+  .hero-steam{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:55%;
+    pointer-events:none;
+    opacity:0.5;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    width:100%;
+    padding-bottom:96px;
+  }
+  .hero-tag{
+    color:var(--ember);
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-size:0.75rem;
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-tag::before{ content:"⛰"; font-size:1rem; }
+  .hero h1{
+    font-size:clamp(2.6rem, 6.4vw, 5.6rem);
+    max-width:14ch;
+    color:var(--frost);
+  }
+  .hero h1 .accent{
+    font-style:italic;
+    font-weight:500;
+    color:var(--ember);
+  }
+  .hero p.sub{
+    max-width:480px;
+    margin-top:24px;
+    color:var(--frost-dim);
+    font-size:1.05rem;
+  }
+  .hero-actions{
+    display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;
+  }
+  .scroll-cue{
+    position:absolute; right:32px; bottom:40px;
+    writing-mode:vertical-rl;
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    color:var(--frost-dim);
+    display:flex; align-items:center; gap:10px;
+    z-index:2;
+  }
+  .scroll-cue .line{
+    width:1px; height:50px; background:var(--frost-dim);
+    position:relative; overflow:hidden;
+  }
+  .scroll-cue .line::after{
+    content:""; position:absolute; left:0; top:-50px; width:100%; height:50px;
+    background:var(--ember);
+    animation: cueDrop 1.8s ease-in-out infinite;
+  }
+  @keyframes cueDrop{
+    0%{ top:-50px; } 100%{ top:50px; }
+  }
+  @media (max-width:900px){ .scroll-cue{ display:none; } }
+
+  /* ================= MARQUEE ================= */
+  .marquee{
+    background:var(--ember);
+    color:var(--ink);
+    padding:14px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+  }
+  .marquee-track{
+    display:inline-flex;
+    gap:40px;
+    animation:marquee 26s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:700;
+  }
+  @keyframes marquee{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ================= SECTION GENERIC ================= */
+  section{ position:relative; padding:120px 0; }
+  @media (max-width:768px){ section{ padding:80px 0; } }
+
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-bottom:64px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 3rem);
+    margin-top:16px;
+    max-width:12ch;
+  }
+  .section-head p{
+    max-width:360px;
+    color:var(--frost-dim);
+    font-size:0.98rem;
+  }
+  @media (max-width:768px){
+    .section-head{ flex-direction:column; align-items:flex-start; gap:18px; }
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ================= MENU GRID ================= */
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    background:var(--panel-line);
+  }
+  @media (max-width:900px){ .menu-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .menu-grid{ grid-template-columns:1fr; } }
+
+  .dish{
+    background:var(--ink);
+    padding:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .dish-media{
+    position:relative;
+    height:260px;
+    overflow:hidden;
+  }
+  .dish-media img{
+    width:100%; height:100%; object-fit:cover;
+    transition: transform 0.7s cubic-bezier(.2,.8,.2,1), filter 0.7s ease;
+    filter:saturate(0.92) brightness(0.92);
+  }
+  .dish:hover .dish-media img{
+    transform:scale(1.08);
+    filter:saturate(1.05) brightness(1);
+  }
+  .dish-media::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(11,14,22,0) 55%, rgba(11,14,22,0.85) 100%);
+  }
+  .dish-body{ padding:26px 26px 32px; }
+  .dish-top{
+    display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+    margin-bottom:8px;
+  }
+  .dish-name{ font-size:1.18rem; }
+  .dish-price{
+    font-family:'Space Mono', monospace;
+    color:var(--ember);
+    font-size:0.92rem;
+    white-space:nowrap;
+  }
+  .dish-desc{ color:var(--frost-dim); font-size:0.9rem; margin-bottom:14px; }
+  .spice{ display:flex; gap:4px; align-items:center; }
+  .spice .chili{ width:13px; height:13px; opacity:0.25; }
+  .spice .chili.on{ opacity:1; }
+  .dish-tag{
+    position:absolute; top:16px; left:16px;
+    z-index:2;
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:var(--ink);
+    border:1px solid var(--ember-dim);
+    color:var(--ember);
+    padding:5px 10px;
+  }
+
+  /* ================= STORY (split) ================= */
+  .story{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .story{ grid-template-columns:1fr; gap:48px; } }
+  .story-art{
+    position:relative;
+    aspect-ratio:4/5;
+    background:var(--panel);
+    border:1px solid var(--panel-line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .story-art svg{ width:70%; }
+  .story-copy .eyebrow{ margin-bottom:20px; }
+  .story-copy h2{ font-size:clamp(1.9rem, 3.4vw, 2.7rem); margin-bottom:22px; }
+  .story-copy p{ color:var(--frost-dim); margin-bottom:16px; max-width:52ch; }
+  .story-copy .stat-row{
+    display:flex; gap:44px; margin-top:36px; flex-wrap:wrap;
+  }
+  .stat b{
+    display:block; font-family:'Fraunces', serif; font-size:2rem; color:var(--ember);
+  }
+  .stat span{ font-size:0.8rem; color:var(--frost-dim); letter-spacing:0.04em; }
+
+  /* ================= PROCESS ================= */
+  .process{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:var(--panel-line);
+    margin-top:20px;
+  }
+  @media (max-width:768px){ .process{ grid-template-columns:1fr; } }
+  .step{
+    background:var(--ink);
+    padding:44px 34px;
+  }
+  .step .num{
+    font-family:'Space Mono', monospace;
+    color:var(--ember-dim);
+    font-size:0.85rem;
+    margin-bottom:26px;
+  }
+  .step h3{ font-size:1.4rem; margin-bottom:12px; }
+  .step p{ color:var(--frost-dim); font-size:0.92rem; }
+
+  /* ================= LOCATIONS ================= */
+  .loc-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  @media (max-width:900px){ .loc-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .loc-grid{ grid-template-columns:1fr; } }
+  .loc-card{
+    border:1px solid var(--panel-line);
+    padding:28px 24px;
+    background:var(--panel);
+    transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+    position:relative;
+  }
+  .loc-card:hover{
+    border-color:var(--ember-dim);
+    transform:translateY(-4px);
+    background:#1a2138;
+  }
+  .loc-card .kind{
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--juniper);
+    margin-bottom:14px;
+    display:block;
+  }
+  .loc-card .kind.delivery{ color:var(--chili); }
+  .loc-card h4{ font-size:1.15rem; margin-bottom:6px; }
+  .loc-card .addr{ color:var(--frost-dim); font-size:0.85rem; }
+
+  .loc-tabs{ display:flex; gap:12px; margin-bottom:36px; }
+  .loc-tab{
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:10px 18px;
+    border:1px solid var(--panel-line);
+    color:var(--frost-dim);
+    cursor:pointer;
+    background:transparent;
+    transition:all 0.25s ease;
+  }
+  .loc-tab.active, .loc-tab:hover{
+    border-color:var(--ember);
+    color:var(--ember);
+  }
+  .loc-panel{ display:none; }
+  .loc-panel.active{ display:grid; }
+
+  /* ================= GALLERY ================= */
+  .gallery{
+    columns:4 220px;
+    column-gap:14px;
+  }
+  @media (max-width:768px){ .gallery{ columns:2 180px; } }
+  .gallery figure{
+    break-inside:avoid;
+    margin-bottom:14px;
+    overflow:hidden;
+    position:relative;
+  }
+  .gallery img{
+    width:100%; display:block;
+    filter:saturate(0.95) brightness(0.94);
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+  .gallery figure:hover img{ transform:scale(1.06); filter:saturate(1.05) brightness(1); }
+
+  /* ================= LOYALTY / CTA BAND ================= */
+  .cta-band{
+    background:var(--panel);
+    border-top:1px solid var(--panel-line);
+    border-bottom:1px solid var(--panel-line);
+    text-align:center;
+    padding:100px 0;
+  }
+  .cta-band .eyebrow{ justify-content:center; }
+  .cta-band .eyebrow::before{ display:none; }
+  .cta-band h2{
+    font-size:clamp(2rem,5vw,3.4rem);
+    margin:18px auto 30px;
+    max-width:16ch;
+  }
+  .cta-band .btn{ margin:0 auto; }
+
+  /* ================= FOOTER ================= */
+  footer{ padding:80px 0 30px; }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:60px;
+    border-bottom:1px solid var(--panel-line);
+  }
+  @media (max-width:768px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+  .footer-grid h5{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--frost-dim);
+    margin-bottom:18px;
+  }
+  .footer-grid ul{ list-style:none; }
+  .footer-grid li{ margin-bottom:10px; }
+  .footer-grid a{ color:var(--frost-dim); font-size:0.9rem; transition:color 0.2s; }
+  .footer-grid a:hover{ color:var(--ember); }
+  .footer-logo{ display:flex; align-items:center; gap:10px; margin-bottom:16px; font-family:'Fraunces',serif; font-size:1.3rem; font-weight:700; }
+  .footer-logo svg{ width:28px; height:28px; }
+  .footer-grid p.desc{ color:var(--frost-dim); font-size:0.88rem; max-width:32ch; }
+  .newsletter{ display:flex; margin-top:18px; border:1px solid var(--panel-line); max-width:320px; }
+  .newsletter input{
+    flex:1; background:transparent; border:none; padding:12px 14px;
+    color:var(--frost); font-family:'Work Sans'; font-size:0.85rem; outline:none;
+  }
+  .newsletter button{
+    background:var(--ember); border:none; color:var(--ink);
+    padding:0 18px; font-family:'Space Mono'; font-size:0.75rem; cursor:pointer;
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+  .bottom-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:26px; flex-wrap:wrap; gap:12px;
+  }
+  .bottom-row p{ color:#5a6178; font-size:0.8rem; }
+  .socials{ display:flex; gap:16px; }
+  .socials a{ width:34px; height:34px; border:1px solid var(--panel-line); display:flex; align-items:center; justify-content:center; border-radius:50%; transition:border-color .2s, color .2s; color:var(--frost-dim); }
+  .socials a:hover{ border-color:var(--ember); color:var(--ember); }
+</style>
+</head>
+<body>
+
+<!-- ================= PRELOADER ================= -->
+<div id="preloader">
+  <div class="basket-scene">
+    <svg viewBox="0 0 220 220">
+      <path class="steam-wisp w1" d="M95 70 C 90 55, 100 45, 95 30" />
+      <path class="steam-wisp w2" d="M110 68 C 105 50, 118 42, 112 25" />
+      <path class="steam-wisp w3" d="M125 70 C 122 55, 132 46, 127 30" />
+      <!-- basket base -->
+      <g>
+        <path d="M55 150 L165 150 L150 195 L70 195 Z" fill="#1b2338" stroke="#3a4568" stroke-width="2"/>
+        <path d="M60 150 L160 150" stroke="#3a4568" stroke-width="2"/>
+        <path d="M64 162 L156 162" stroke="#2a3350" stroke-width="1.5"/>
+        <path d="M67 174 L153 174" stroke="#2a3350" stroke-width="1.5"/>
+        <path d="M71 186 L149 186" stroke="#2a3350" stroke-width="1.5"/>
+      </g>
+      <!-- lid -->
+      <g class="steamer-lid">
+        <path d="M50 150 C 50 110, 170 110, 170 150 Z" fill="#232c46" stroke="#4a577f" stroke-width="2"/>
+        <path d="M62 148 C 64 122, 156 122, 158 148" fill="none" stroke="#3a4568" stroke-width="1.5"/>
+        <circle cx="110" cy="112" r="5" fill="#e2a53f"/>
+      </g>
+    </svg>
+  </div>
+  <div class="brand-mark">Yeti Momos</div>
+  <div class="skip-hint">tap anywhere to enter</div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="site-header">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M8 20 C8 12 16 8 20 8 C24 8 32 12 32 20 L28 32 L12 32 Z" stroke="#e2a53f" stroke-width="2"/>
+          <path d="M14 20 L26 20" stroke="#e2a53f" stroke-width="1.4"/>
+          <path d="M12 26 L28 26" stroke="#e2a53f" stroke-width="1.4"/>
+        </svg>
+        <span class="full">YETI<em> MOMOS</em></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#food">Our Food</a>
+        <a href="#story">The Legend</a>
+        <a href="#process">How We Fold</a>
+        <a href="#locations">Locations</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#locations" class="btn solid">Order Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-tag">Folded above 3,000 metres · served across Bengaluru</div>
+    <h1>Steamed on the <span class="accent">roof</span> of the world.</h1>
+    <p class="sub">Yeti Momos brings the high-altitude dumpling houses of the Himalayas down to your street corner — hand-pleated, steamed to order, and never rushed.</p>
+    <div class="hero-actions">
+      <a href="#food" class="btn solid">View the Menu</a>
+      <a href="#locations" class="btn">Find a Kitchen</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>VEG MOMO</span><span>◆</span><span>CHICKEN KEEMA</span><span>◆</span><span>CHEESE CORN</span><span>◆</span><span>TANDOORI SIZZLER</span><span>◆</span><span>SCHEZWAN FRIED</span><span>◆</span><span>PANEER TIKKA</span><span>◆</span><span>CHOCOLATE MOMO</span><span>◆</span><span>THUKPA BOWL</span><span>◆</span>
+  </div>
+</div>
+
+<!-- ================= MENU ================= -->
+<section id="food">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Our Food</div>
+        <h2>Eight folds, one obsession.</h2>
+      </div>
+      <p>Every basket is pleated by hand and steamed on demand — nothing pre-cooked, nothing microwaved. Chili marks show the heat, not the hype.</p>
+    </div>
+
+    <div class="menu-grid reveal">
+      <article class="dish">
+        <div class="dish-tag">Bestseller</div>
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1694923450868-b432a8ee52aa?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Classic vegetable momos with dipping sauce"></div>
+        <div class="dish-body">
+          <div class="dish-top"><span class="dish-name">Classic Veg</span><span class="dish-price">₹149</span></div>
+          <p class="dish-desc">Cabbage, carrot and garlic chive, folded in twelve pleats.</p>
+          <div class="spice"><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Chicken keema dumplings on a plate"></div>
+        <div class="dish-body">
+          <div class="dish-top"><span class="dish-name">Chicken Keema</span><span class="dish-price">₹179</span></div>
+          <p class="dish-desc">Hand-minced chicken, ginger and a whisper of Sichuan pepper.</p>
+          <div class="spice"><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-tag">New</div>
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1738608084602-f9543952188e?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Cheese corn momos with sauce"></div>
+        <div class="dish-body">
+          <div class="dish-top"><span class="dish-name">Cheese Corn</span><span class="dish-price">₹169</span></div>
+          <p class="dish-desc">Molten cheddar and sweet corn, for the mild-hearted.</p>
+          <div class="spice"><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1647999019630-dabe1a837693?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Pan seared tandoori momos"></div>
+        <div class="dish-body">
+          <div class="dish-top"><span class="dish-name">Tandoori Sizzler</span><span class="dish-price">₹189</span></div>
+          <p class="dish-desc">Steamed, then seared in the tandoor with smoked masala.</p>
+          <div class="spice"><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1687068328974-13261a846e58?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Schezwan fried momos"></div>
+        <div class="dish-body">
+          <div class="dish-top"><span class="dish-name">Schezwan Fried</span><span class="dish-price">₹189</span></div>
+          <p class="dish-desc">Wok-tossed in a fiery Schezwan glaze, crisp at the edges.</p>
+          <div class="spice"><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1670300522639-ce378e5d23a1?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Paneer tikka momos on a plate"></div>
+        <div class="dish-body">
+          <div class="dish-top"><span class="dish-name">Paneer Tikka</span><span class="dish-price">₹179</span></div>
+          <p class="dish-desc">Charred paneer, capsicum and onion, tikka-marinated overnight.</p>
+          <div class="spice"><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-tag">Dessert</div>
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1687068283776-fd69669beab8?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Chocolate dessert momos"></div>
+        <div class="dish-body">
+          <div class="dish-top"><span class="dish-name">Chocolate Momo</span><span class="dish-price">₹159</span></div>
+          <p class="dish-desc">Molten dark chocolate, deep fried, dusted with sugar snow.</p>
+          <div class="spice"><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1650977399594-504c2aa27b3b?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Thukpa noodle soup bowl"></div>
+        <div class="dish-body">
+          <div class="dish-top"><span class="dish-name">Thukpa Bowl</span><span class="dish-price">₹199</span></div>
+          <p class="dish-desc">Hand-pulled noodle broth, simmered low, built for cold nights.</p>
+          <div class="spice"><svg class="chili on" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg><svg class="chili" viewBox="0 0 24 24" fill="#c1432b"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORY / LEGEND ================= -->
+<section id="story">
+  <div class="wrap">
+    <div class="story">
+      <div class="story-art reveal">
+        <svg viewBox="0 0 300 340" fill="none">
+          <path d="M150 20 C 90 60, 60 140, 60 200 C 60 260, 100 300, 150 300 C 200 300, 240 260, 240 200 C 240 140, 210 60, 150 20 Z" stroke="#75937f" stroke-width="2"/>
+          <path d="M110 140 C 108 120, 118 110, 114 92" stroke="#c9c6ba" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M150 132 C 148 110, 160 100, 155 80" stroke="#c9c6ba" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M190 140 C 188 120, 198 110, 194 92" stroke="#c9c6ba" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="125" cy="180" r="7" fill="#0b0e16" stroke="#e2a53f" stroke-width="1.5"/>
+          <circle cx="175" cy="180" r="7" fill="#0b0e16" stroke="#e2a53f" stroke-width="1.5"/>
+          <path d="M120 215 C 135 230, 165 230, 180 215" stroke="#e2a53f" stroke-width="2" stroke-linecap="round"/>
+          <path d="M90 240 L120 260 M210 240 L180 260" stroke="#75937f" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="story-copy reveal">
+        <div class="eyebrow">The Legend</div>
+        <h2>The Yeti never left the mountain. We brought the mountain to you.</h2>
+        <p>The story goes that above every good momo house in the high villages, a Yeti kept watch over the steamer baskets — guarding the recipe passed between three generations of one Darjeeling family.</p>
+        <p>When that family came down to the plains, they brought the baskets, the pleating technique, and the Yeti's name on the door. Yeti Momos opened its first steam-window in 2019 and hasn't turned the burners off since.</p>
+        <div class="stat-row">
+          <div class="stat"><b>108</b><span>pleats per momo</span></div>
+          <div class="stat"><b>9</b><span>kitchens across Bengaluru</span></div>
+          <div class="stat"><b>6am</b><span>dough is mixed, daily</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">How We Fold</div>
+        <h2>From dough to basket in three steps.</h2>
+      </div>
+      <p>No shortcuts, no par-cooked stock. Every kitchen repeats this sequence on every shift.</p>
+    </div>
+    <div class="process reveal">
+      <div class="step">
+        <div class="num">01 — Knead</div>
+        <h3>Rest the dough</h3>
+        <p>Refined flour and water, kneaded stiff and rested for 40 minutes so it holds a thin, tearless skin.</p>
+      </div>
+      <div class="step">
+        <div class="num">02 — Fold</div>
+        <h3>Pleat by hand</h3>
+        <p>Each momo is closed with the same twelve-pleat twist taught in the original Darjeeling kitchen.</p>
+      </div>
+      <div class="step">
+        <div class="num">03 — Steam</div>
+        <h3>Cook to order</h3>
+        <p>Six minutes over rolling steam, plated the second the basket comes off the heat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATIONS ================= -->
+<section id="locations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Locations</div>
+        <h2>Find your nearest basket.</h2>
+      </div>
+      <p>Dine in at one of our steam-houses, or order from a delivery-only kitchen near you.</p>
+    </div>
+
+    <div class="loc-tabs reveal">
+      <button class="loc-tab active" data-tab="dine">Dine In</button>
+      <button class="loc-tab" data-tab="delivery">Delivery Kitchens</button>
+    </div>
+
+    <div class="loc-grid loc-panel active reveal" data-panel="dine">
+      <div class="loc-card"><span class="kind">Steam House</span><h4>Indiranagar</h4><p class="addr">100 Feet Road, near CMH junction</p></div>
+      <div class="loc-card"><span class="kind">Steam House</span><h4>Koramangala</h4><p class="addr">5th Block, opposite Forum Mall</p></div>
+      <div class="loc-card"><span class="kind">Steam House</span><h4>HSR Layout</h4><p class="addr">27th Main, Sector 2</p></div>
+      <div class="loc-card"><span class="kind">Steam House</span><h4>Whitefield</h4><p class="addr">ITPL Main Road</p></div>
+      <div class="loc-card"><span class="kind">Steam House</span><h4>Jayanagar</h4><p class="addr">4th Block, near South End Circle</p></div>
+      <div class="loc-card"><span class="kind">Steam House</span><h4>Malleswaram</h4><p class="addr">Sampige Road, near Mantri Mall</p></div>
+    </div>
+
+    <div class="loc-grid loc-panel" data-panel="delivery">
+      <div class="loc-card"><span class="kind delivery">Delivery Only</span><h4>Sarjapur</h4><p class="addr">Kitchen fulfils 4km radius</p></div>
+      <div class="loc-card"><span class="kind delivery">Delivery Only</span><h4>Electronic City</h4><p class="addr">Kitchen fulfils 4km radius</p></div>
+      <div class="loc-card"><span class="kind delivery">Delivery Only</span><h4>Banashankari</h4><p class="addr">Kitchen fulfils 4km radius</p></div>
+      <div class="loc-card"><span class="kind delivery">Delivery Only</span><h4>Yelahanka</h4><p class="addr">Kitchen fulfils 4km radius</p></div>
+      <div class="loc-card"><span class="kind delivery">Delivery Only</span><h4>Rajajinagar</h4><p class="addr">Kitchen fulfils 4km radius</p></div>
+      <div class="loc-card"><span class="kind delivery">Delivery Only</span><h4>Mahadevapura</h4><p class="addr">Kitchen fulfils 4km radius</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Gallery</div>
+        <h2>Steam, plates, repeat.</h2>
+      </div>
+      <p>A look inside the baskets.</p>
+    </div>
+    <div class="gallery reveal">
+      <figure><img src="https://images.unsplash.com/photo-1664990035720-faac522df41f?fm=jpg&q=75&w=700&auto=format&fit=crop" alt="Bowls of momos and sauce"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1650977599122-d20a4b52718f?fm=jpg&q=75&w=700&auto=format&fit=crop" alt="Large tray of momos"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1646470624234-3f3cb1e7694d?fm=jpg&q=75&w=700&auto=format&fit=crop" alt="Close up of a tray of momos"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1661082568383-d31c9a87061f?fm=jpg&q=75&w=700&auto=format&fit=crop" alt="Plate of momos"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1553886334-43d24f24d3bd?fm=jpg&q=75&w=700&auto=format&fit=crop" alt="Himalayan mountains under cloudy sky"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1647999019630-dabe1a837693?fm=jpg&q=75&w=700&auto=format&fit=crop" alt="Plate of dumplings with dipping sauce"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / LOYALTY ================= -->
+<div class="cta-band">
+  <div class="wrap">
+    <div class="eyebrow reveal">Yeti Rewards</div>
+    <h2 class="reveal">Every tenth basket is on the house.</h2>
+    <a href="#contact" class="btn solid reveal">Join Yeti Rewards</a>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M8 20 C8 12 16 8 20 8 C24 8 32 12 32 20 L28 32 L12 32 Z" stroke="#e2a53f" stroke-width="2"/>
+          </svg>
+          Yeti Momos
+        </div>
+        <p class="desc">Hand-folded Himalayan dumplings, steamed fresh across Bengaluru since 2019.</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Your email" aria-label="Email address">
+          <button type="button">Join</button>
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#food">Our Food</a></li>
+          <li><a href="#story">The Legend</a></li>
+          <li><a href="#process">How We Fold</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Visit</h5>
+        <ul>
+          <li><a href="#locations">Dine-in Kitchens</a></li>
+          <li><a href="#locations">Delivery Zones</a></li>
+          <li><a href="#contact">Bulk & Catering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+918000000000">+91 80000 00000</a></li>
+          <li><a href="mailto:hello@yetimomos.in">hello@yetimomos.in</a></li>
+          <li><a href="#">Bengaluru, Karnataka</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <p>© 2026 Yeti Momos. All rights reserved.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">◍</a>
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="WhatsApp">◕</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- Preloader ----------
+  const preloader = document.getElementById('preloader');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function closePreloader(){
+    preloader.classList.add('hide');
+    document.body.style.overflow = '';
+  }
+
+  if(prefersReduced){
+    closePreloader();
+  } else {
+    document.body.style.overflow = 'hidden';
+    setTimeout(()=> preloader.classList.add('opening'), 250);
+    const closeTimer = setTimeout(closePreloader, 2200);
+    preloader.addEventListener('click', ()=>{
+      clearTimeout(closeTimer);
+      closePreloader();
+    });
+  }
+
+  // ---------- Header scroll state ----------
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ---------- Mobile menu ----------
+  const navLinks = document.getElementById('navLinks');
+  const menuToggle = document.getElementById('menuToggle');
+  menuToggle?.addEventListener('click', ()=> navLinks.classList.toggle('open'));
+  navLinks?.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> navLinks.classList.remove('open')));
+
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el=> io.observe(el));
+
+  // ---------- Location tabs ----------
+  const tabs = document.querySelectorAll('.loc-tab');
+  const panels = document.querySelectorAll('.loc-panel');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      tabs.forEach(t=> t.classList.remove('active'));
+      panels.forEach(p=> p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.loc-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
